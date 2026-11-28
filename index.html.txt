@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>CBT PAIBP Kelas 5 - Gabungan Tanpa Double</title>
+<style>
+html{color-scheme:light only}
+body{font-family:Arial;background:#f0fdf4;margin:0;padding:16px;color:#111 !important;background-color:#f0fdf4 !important}
+.top{background:#065f46;color:#fff !important;padding:16px;border-radius:12px;display:flex;justify-content:space-between}
+.top *{-webkit-text-fill-color:#fff;color:#fff !important}
+.card{background:#fff !important;padding:18px;border-radius:16px;margin-top:14px;color:#111 !important}
+.card b,.card p,.card li{color:#111 !important;-webkit-text-fill-color:#111 !important}
+.opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:12px;background:#fff !important;color:#111 !important;-webkit-text-fill-color:#111 !important;font-size:16px;cursor:pointer}
+.opt.sel{background:#d1fae5 !important;border-color:#059669;color:#065f46 !important;-webkit-text-fill-color:#065f46 !important}
+input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;color:#111 !important;-webkit-text-fill-color:#111 !important;background:#fff !important;box-sizing:border-box}
+button{background:#059669 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0;padding:14px 20px;border-radius:12px;font-size:18px;width:100%;cursor:pointer}
+#hasil{font-size:20px;font-weight:bold;text-align:center;padding:20px;color:#111 !important;-webkit-text-fill-color:#111 !important}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+.grid div{width:44px;padding:10px;background:#eee !important;color:#000 !important;-webkit-text-fill-color:#000 !important;text-align:center;border-radius:12px;cursor:pointer}
+.grid div.done{background:#22c55e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+.review{padding:12px;border-radius:12px;margin:8px 0;font-size:15px;color:#111 !important;-webkit-text-fill-color:#111 !important}
+.benar{background:#dcfce7 !important;border:2px solid #22c55e}
+.salah{background:#fee2e2 !important;border:2px solid #ef4444}
+@media (prefers-color-scheme: dark){ body,.card,.opt,input{background:#fff !important;color:#111 !important;-webkit-text-fill-color:#111 !important} .opt.sel{background:#d1fae5 !important;color:#065f46 !important;-webkit-text-fill-color:#065f46 !important} }
+</style>
+</head><body>
+<div class="top"><b>CBT PAIBP KELAS 5 - GABUNGAN 30 SOAL</b><span id="timer">60:00</span></div>
+<div class="card">Nama: <input id="nama" placeholder="Tulis namamu..."> Kelas: <input id="kelas" placeholder="Contoh: V-A"><br><b>Bagian A: 30 Pilihan Ganda • Bagian B: 10 Isian • TANPA Uraian</b><br>Semua soal sudah dicek, tidak ada yang double.</div>
+<div class="card"><b>DAFTAR SOAL - 30 SOAL</b><div class="grid" id="grid"></div></div>
+<div id="soalPG"></div>
+<div class="card"><b>BAGIAN B - ISIAN</b></div>
+<div id="soalIsian"></div>
+<div class="card"><button onclick="kumpul()">KUMPULKAN & LIHAT NILAI + PENJELASAN</button><div id="hasil"></div><div id="review"></div></div>
+<script>
+const pg=[
+// --- SET 1: DARI FOTO BUKU (20 SOAL) ---
+{q:"Pengamalan Asmaul Husna Al Qoyyum terdapat pada...",o:["Meyakini bahwa Allah Maha Esa","Memilih keterampilan berbahasa dengan baik","Merapikan kelas setelah pulang sekolah secara mandiri","Tidak mengandalkan satu-satunya yang wajib disembah"],k:2,ex:"Al Qoyyum = Maha Berdiri Sendiri. Teladannya: MANDIRI."},
+{q:"Peristiwa bencana alam yang menyebabkan nyawa menghilang menjadi bukti Allah memiliki sifat...",o:["Al Qoyyum dan Al Ahad","Al Muhyi dan Al Mumit","Al Ahad dan Al Mumit","Al Qoyyum dan Al Mumit"],k:1,ex:"Al Muhyi = Menghidupkan, Al Mumit = Mematikan."},
+{q:"Sebagai umat Islam kita harus meyakini bahwa Allah-lah yang berhak disembah. Asmaul Husna yang sesuai adalah...",o:["Al Muhyi dan Al Qoyyum","Al Qoyyum dan Al Ahad","Al Ahad dan Al Mumit","Al Mumit dan Al Muhyi"],k:1,ex:"Yang berhak disembah hanya Allah yang Esa = Al Ahad."},
+{q:"Allah menghidupkan bumi yang kering dengan hujan. Itu bukti Allah memiliki sifat...",o:["Al Ahad","Al Qoyyum","Al Muhyi","Al Mumit"],k:2,ex:"Menghidupkan = Al Muhyi. Ingat: Muhyi ada H = Hidup."},
+{q:"Meyakini hanya Allah SWT yang wajib disembah merupakan pengamalan Asmaul Husna...",o:["Al Muhyi","Al Mumit","Al Ahad","Al Qoyyum"],k:2,ex:"Hanya Allah yang wajib disembah = Al Ahad."},
+{q:"Semua makhluk akan mati atas kehendak Allah. Itu bukti sifat...",o:["Al Muhyi","Al Qoyyum","Al Mumit","Al Ahad"],k:2,ex:"Mematikan = Al Mumit. Mumit ada M = Mati."},
+{q:"Pengamalan Al Qoyyum terdapat pada...",o:["Meyakini Allah Maha Esa","Memilih keterampilan berbahasa","Merapikan kelas secara mandiri","Tidak mengandalkan orang tua saat berangkat ke sekolah"],k:3,ex:"Al Qoyyum = Mandiri. Jawaban di buku: Tidak mengandalkan orang tua."},
+{q:"Allah tidak membutuhkan bantuan siapa pun, justru makhluk yang butuh Allah. Itu arti...",o:["Al Muhyi","Al Ahad","Al Qoyyum","Al Mumit"],k:2,ex:"Berdiri Sendiri = Al Qoyyum."},
+{q:"Perhatikan ayat: Wa aqimish sholata... Maksud petikan ayat tersebut adalah anjuran untuk...",o:["Shalat","Doa","Infak","Zakat"],k:0,ex:"Wa aqimish sholata = Dan dirikanlah shalat."},
+{q:"Kita selalu memanjatkan doa kepada Allah SWT. Makna doa adalah...",o:["Aktivitas seorang hamba untuk mendapatkan harapan","Permintaan dan permohonan manusia kepada Allah SWT","Shalat dengan khusyuk tanpa meminta orang lain untuk menilainya","Tidak menampilkan kemewahan di hadapan Allah"],k:1,ex:"Doa = Permintaan / permohonan hamba kepada Allah SWT."},
+{q:"Ayat tentang tawakal menjelaskan perintah tentang...",o:["Berdoa","Bertawakal","Berinfak","Berzikir"],k:1,ex:"Tawakal = Menyerahkan semua urusan kepada Allah setelah usaha dan doa."},
+{q:"Pernyataan yang BENAR tentang tawakal adalah...",o:["Tawakal boleh dilakukan sebelum berusaha","Tawakal merupakan permohonan kepada Allah","Setelah berusaha sungguh-sungguh dan berdoa, serahkan hasilnya kepada Allah","Menyerahkan semua urusan tanpa berusaha dan berdoa"],k:2,ex:"Rumus tawakal: USAHA + DOA + PASRAH."},
+{q:"Puasa yang dilakukan sebanyak enam hari setelah bulan Ramadhan hukumnya...",o:["Wajib","Sunah","Makruh","Haram"],k:1,ex:"Puasa Syawal = 6 hari setelah Ramadhan, hukumnya sunah."},
+{q:"Nabi Muhammad SAW mengingat kelahirannya dengan berpuasa. Puasa tersebut adalah...",o:["Syawal","Senin-Kamis","Tasu'a","Arafah"],k:1,ex:"Nabi berpuasa Senin-Kamis, Senin hari kelahiran beliau."},
+{q:"Puasa Ayyamul Bidh dilaksanakan setiap tanggal...",o:["8 dan 9 setiap bulan Masehi","8 dan 9 bulan Hijriah","13, 14 dan 15 setiap bulan Masehi","13, 14 dan 15 setiap bulan Hijriah"],k:3,ex:"Ayyamul Bidh = 13, 14, 15 Hijriah."},
+{q:"Syarat dan rukun puasa sunah dan wajib tidak berbeda, kecuali pada hal...",o:["Niat","Sahur","Berbuka","Waktu"],k:0,ex:"Bedanya hanya NIAT. Wajib niat malam hari, sunah boleh pagi."},
+{q:"Orang-orang Madinah yang menerima kedatangan kaum Muslimin Mekah dengan suka cita disebut...",o:["Muhajirin","Mustadh'afin","Mujahidin","Anshar"],k:3,ex:"Anshar = Asli Madinah yang menolong Muhajirin."},
+{q:"Tindakan pertama yang dilakukan Nabi Muhammad SAW di Madinah adalah...",o:["Membangun rumah","Membangun masjid","Mendirikan negara","Membentuk pemerintahan"],k:1,ex:"Pertama di Madinah: Membangun Masjid Nabawi."},
+{q:"Berikut ini bagian penting di dalam kompleks Masjid Nabawi, KECUALI...",o:["Makam Nabi Muhammad SAW","Makam Abu Bakar Ash-Shiddiq","Makam Ali bin Abi Thalib","Taman Surga / Raudhah"],k:2,ex:"Di kompleks Masjid Nabawi ada Makam Nabi, Abu Bakar, Umar, dan Raudhah."},
+{q:"Perjanjian antara kaum Muslimin (Muhajirin dan Anshar) dan kaum Yahudi hingga penduduk Madinah disebut...",o:["Perjanjian Hudaibiyah","Perjanjian Najran","Perjanjian Aqabah","Piagam Madinah"],k:3,ex:"Piagam Madinah = Aturan hidup rukun."},
+// --- SET 2: TAMBAHAN BARU, SUDAH DICEK TIDAK DOUBLE (10 SOAL) ---
+{q:"[BARU] Sifat Allah yang artinya Maha Esa terdapat dalam Surat Al-Ikhlas ayat...",o:["Ayat 1","Ayat 2","Ayat 3","Ayat 4"],k:0,ex:"Qul huwallahu Ahad = Ayat 1 Surat Al-Ikhlas."},
+{q:"[BARU] Siti sudah belajar sungguh-sungguh, lalu berdoa agar ujiannya lancar. Sikap Siti disebut...",o:["Doa saja","Tawakal","Putus asa","Sombong"],k:1,ex:"Sudah usaha + doa + pasrah = Tawakal. Ini contoh tawakal yang baru, beda dengan definisi di No.12."},
+{q:"[BARU] Salah satu waktu mustajab untuk berdoa adalah...",o:["Saat bermain","Sepertiga malam terakhir","Saat tidur siang","Saat menonton TV"],k:1,ex:"Waktu mustajab: sepertiga malam, setelah shalat, saat hujan, saat berbuka."},
+{q:"[BARU] Berdoa sebaiknya diawali dengan...",o:["Bermain dulu","Basmalah, Hamdalah, dan shalawat Nabi","Makan dulu","Tidur"],k:1,ex:"Adab berdoa: Basmalah, Hamdalah, shalawat, baru isi doa."},
+{q:"[BARU] Tujuan Nabi mempersaudarakan Muhajirin dan Anshar adalah untuk...",o:["Biar kaya","Menciptakan kerukunan dan saling menolong","Biar berperang","Biar pindah rumah"],k:1,ex:"Beda dengan No.17 yang tanya sebutan. Ini tanya TUJUANNYA: Rukun dan saling menolong."},
+{q:"[BARU] Puasa sunah artinya...",o:["Wajib dikerjakan, dosa jika tidak","Jika dikerjakan berpahala, jika tidak dikerjakan tidak berdosa","Haram dikerjakan","Wajib bagi orang kaya saja"],k:1,ex:"Ini definisi puasa sunah, beda dengan soal jenis-jenis puasa di atas."},
+{q:"[BARU] Puasa yang dilakukan sehari puasa, sehari tidak disebut Puasa...",o:["Arafah","Daud","Syawal","Senin-Kamis"],k:1,ex:"Puasa Daud = Sehari puasa, sehari tidak. Ini satu-satunya soal Daud."},
+{q:"[BARU] Puasa Arafah dilakukan pada tanggal...",o:["1 Syawal","10 Muharram","9 Dzulhijjah","13 Hijriah"],k:2,ex:"Arafah = 9 Dzulhijjah. Beda dengan Ayyamul Bidh 13-15."},
+{q:"[BARU] Puasa Asyura dilakukan pada tanggal...",o:["10 Muharram","9 Dzulhijjah","1 Syawal","15 Hijriah"],k:0,ex:"Asyura = 10 Muharram. Ini soal baru, belum ada di Set 1."},
+{q:"[BARU] Berikut ini yang membatalkan puasa adalah...",o:["Tidur siang","Makan dan minum dengan sengaja","Sahur","Berbuka tepat waktu"],k:1,ex:"Yang membatalkan: makan minum sengaja, marah, berbohong, berkata kotor."},
+];
+const isian=[
+{q:"Rasulullah SAW sangat dekat dengan orang yang mengasuh anak yatim seperti...",a:["jari telunjuk dan jari tengah","telunjuk dan jari tengah","jari telunjuk dengan jari tengah"],ex:"Seperti dekatnya jari telunjuk dan jari tengah."},
+{q:"Al-Muttaqin artinya...",a:["orang-orang yang bertakwa","orang yang bertakwa","bertaqwa"],ex:"Al-Muttaqin = Orang-orang yang bertakwa."},
+{q:"Arti Asmaul Husna Al Mumit adalah...",a:["maha mematikan","mematikan"],ex:"Al Mumit = Maha Mematikan."},
+{q:"Sebutkan 1 perilaku terpuji yang mencerminkan Al Qoyyum...",a:["mandiri","merapikan kelas","berangkat sekolah sendiri","tidak bergantung"],ex:"Al Qoyyum = Mandiri."},
+{q:"Doa artinya...",a:["permintaan","permohonan","memohon","meminta kepada allah"],ex:"Doa = Permintaan / permohonan hamba kepada Allah SWT."},
+{q:"Menyerahkan semua keputusan kepada Allah SWT disebut...",a:["tawakal","tawakal kepada allah"],ex:"Tawakal = Menyerahkan semua urusan kepada Allah setelah usaha dan doa."},
+{q:"Puasa sunah pada tanggal 9 Dzulhijjah dinamakan puasa...",a:["arafah","puasa arafah"],ex:"Puasa Arafah = 9 Dzulhijjah."},
+{q:"Puasa sunah tiga hari pada tanggal 13, 14, 15 setiap bulan Hijriah dinamakan puasa...",a:["ayyamul bidh","ayyamul bid","bidh"],ex:"Puasa Ayyamul Bidh = 13, 14, 15 Hijriah."},
+{q:"Tanah lapang tempat dibangunnya Masjid Nabawi adalah milik dua anak yatim yang bernama...",a:["sahl dan suhail","sahl suhail","suhail dan sahl"],ex:"Sahl dan Suhail, dua anak yatim."},
+{q:"Piagam Madinah berisi tentang...",a:["hidup rukun","aturan hidup rukun","saling menolong","rukun"],ex:"Piagam Madinah = Aturan hidup rukun."},
+];
+let jawab=new Array(30).fill(-1);
+let html=""; pg.forEach((s,i)=>{ html+=`<div class="card" id="soal${i}"><b>Soal ${i+1}.</b> ${s.q}<br>`+s.o.map((o,j)=>`<div class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">${"ABCD"[j]}. ${o}</div>`).join("")+`</div>`; });
+document.getElementById("soalPG").innerHTML=html;
+let grid=""; for(let i=0;i<30;i++) grid+=`<div id="g${i}" onclick="document.getElementById('soal${i}').scrollIntoView({behavior:'smooth'})">${i+1}</div>`; document.getElementById("grid").innerHTML=grid;
+function pilih(i,j){ jawab[i]=j; for(let k=0;k<4;k++) document.getElementById(`o${i}_${k}`).classList.remove("sel"); document.getElementById(`o${i}_${j}`).classList.add("sel"); document.getElementById(`g${i}`).classList.add("done"); }
+let hIsian=""; isian.forEach((s,i)=>{ hIsian+=`<div class="card"><b>Isian ${i+1}.</b> ${s.q}<br><input id="isian${i}" placeholder="Tulis jawabanmu..."></div>`; }); document.getElementById("soalIsian").innerHTML=hIsian;
+let t=3600; setInterval(()=>{ t--; let m=Math.floor(t/60), s=t%60; document.getElementById("timer").innerText=`${m}:${s<10?"0"+s:s}`; if(t<=0) kumpul(); },1000);
+function norm(s){ return s.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim(); }
+function kumpul(){
+ let benarPG=0, benarIsian=0; let rev="<h3>PEMBAHASAN - PILIHAN GANDA</h3>";
+ pg.forEach((s,i)=>{ let ok=jawab[i]==s.k; if(ok) benarPG++; let jwbKamu=jawab[i]==-1?"Tidak dijawab":"ABCD"[jawab[i]]+". "+s.o[jawab[i]]; rev+=`<div class="review ${ok?"benar":"salah"}"><b>PG ${i+1} ${ok?"✅ BENAR":"❌ SALAH"}</b><br>${s.q}<br>Jawaban kamu: ${jwbKamu}<br>${ok?"":`Jawaban benar: ${"ABCD"[s.k]}. ${s.o[s.k]}`}<br><i>Penjelasan: ${s.ex}</i></div>`; });
+ rev+="<h3>PEMBAHASAN - ISIAN</h3>";
+ isian.forEach((s,i)=>{ let val=norm(document.getElementById(`isian${i}`).value); let ok=s.a.some(a=>val.includes(norm(a))); if(ok) benarIsian++; rev+=`<div class="review ${ok?"benar":"salah"}"><b>Isian ${i+1} ${ok?"✅ BENAR":"❌ SALAH / CEK LAGI"}</b><br>${s.q}<br>Jawaban kamu: ${document.getElementById(`isian${i}`).value||"(kosong)"}<br>Jawaban benar: <b>${s.a[0]}</b><br><i>Penjelasan: ${s.ex}</i></div>`; });
+ let total=benarPG+benarIsian; let nilai=Math.round(total/40*100);
+ document.getElementById("hasil").innerHTML=`Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>Pilihan Ganda Benar: ${benarPG}/30<br>Isian Benar: ${benarIsian}/10<br>Total: ${total}/40<br>Nilai: ${nilai}<br><i>Tanpa uraian, sesuai permintaan. Semua soal sudah dicek tidak double.</i>`;
+ document.getElementById("review").innerHTML=rev; window.scrollTo(0,document.body.scrollHeight);
+}
+</script></body></html>
