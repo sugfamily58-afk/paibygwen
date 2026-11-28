@@ -4,165 +4,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="light">
 <title>CBT PAIBP Kelas 5</title>
 
 <style>
-html{color-scheme:light only}
+*{box-sizing:border-box}
+html{color-scheme:light}
 body{
-font-family:Arial;
-background:#f0fdf4;
-margin:0;
-padding:16px;
-color:#111!important;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0fdf4;
+ color:#1e293b;
 }
-.top{
-background:#065f46;
-color:#fff!important;
-padding:16px;
-border-radius:12px;
-display:flex;
-justify-content:space-between;
+header{
+ background:#065f46;
+ color:white;
+ padding:20px;
+ text-align:center;
 }
-.top *{color:#fff!important}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;font-size:13px}
+
+.container{
+ max-width:1000px;
+ margin:20px auto;
+ padding:15px;
+}
 .card{
-background:#fff!important;
-padding:18px;
-border-radius:16px;
-margin-top:14px;
-color:#111!important;
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0000000d;
+ margin-bottom:15px;
 }
-.card b,.card p,.card li{
-color:#111!important;
-}
-.opt{
-display:block;
-width:100%;
-text-align:left;
-padding:12px;
-margin:8px 0;
-border:2px solid #ddd;
-border-radius:12px;
-background:#fff!important;
-color:#111!important;
-font-size:16px;
-cursor:pointer;
-}
-.opt.sel{
-background:#d1fae5!important;
-border-color:#059669;
-color:#065f46!important;
-}
-input{
-width:100%;
-padding:12px;
-border:2px solid #ddd;
-border-radius:10px;
-margin:8px 0;
-font-size:16px;
-color:#111!important;
-background:#fff!important;
-box-sizing:border-box;
+.hidden{display:none!important}
+label{font-weight:bold;font-size:14px}
+input[type=text]{
+ width:100%;
+ padding:13px;
+ margin-top:8px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:16px;
+ background:white;
+ color:#111;
 }
 button{
-background:#059669!important;
-color:#fff!important;
-border:0;
-padding:14px 20px;
-border-radius:12px;
-font-size:18px;
-width:100%;
-cursor:pointer;
+ border:0;
+ border-radius:8px;
+ padding:12px 18px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
 }
-#hasil{
-font-size:20px;
-font-weight:bold;
-text-align:center;
-padding:20px;
-color:#111!important;
+.primary{background:#059669;color:white}
+.secondary{background:#e2e8f0;color:#334155}
+.danger{background:#dc2626;color:white}
+button:disabled{opacity:.4;cursor:not-allowed}
+
+.info{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ font-weight:bold;
 }
-.grid{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
+.timer{
+ color:#dc2626;
+ font-size:19px;
 }
-.grid div{
-width:44px;
-padding:10px;
-background:#eee!important;
-color:#000!important;
-text-align:center;
-border-radius:12px;
-cursor:pointer;
+.progress{
+ height:9px;
+ background:#e2e8f0;
+ border-radius:10px;
+ overflow:hidden;
+ margin:15px 0;
 }
-.grid div.done{
-background:#22c55e!important;
-color:#fff!important;
+.progress-bar{
+ height:100%;
+ width:0;
+ background:#059669;
+ transition:width .2s;
 }
-.review{
-padding:12px;
-border-radius:12px;
-margin:8px 0;
-font-size:15px;
-color:#111!important;
+.layout{
+ display:grid;
+ grid-template-columns:1fr 210px;
+ gap:15px;
 }
-.benar{
-background:#dcfce7!important;
-border:2px solid #22c55e;
+.question-title{
+ color:#047857;
+ font-weight:bold;
+ font-size:14px;
+ margin-bottom:12px;
 }
-.salah{
-background:#fee2e2!important;
-border:2px solid #ef4444;
+.question-number{
+ color:#64748b;
+ font-size:13px;
+}
+.question{
+ font-size:19px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:15px 0 20px;
+}
+.option{
+ display:block;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ padding:13px;
+ margin:10px 0;
+ cursor:pointer;
+ font-size:16px;
+ color:#1e293b;
+}
+.option:has(input:checked){
+ background:#d1fae5;
+ border-color:#059669;
+ color:#065f46;
+}
+.option input{margin-right:10px}
+.answer-input{
+ width:100%;
+ padding:14px;
+ border:2px solid #cbd5e1;
+ border-radius:9px;
+ font-size:16px;
+ margin-top:10px;
+}
+.nav-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:7px;
+ margin-top:12px;
+}
+.nav-grid button{
+ padding:10px 0;
+ background:#e2e8f0;
+ color:#334155;
+}
+.nav-grid button.answered{
+ background:#16a34a;
+ color:white;
+}
+.nav-grid button.active{
+ background:#047857;
+ color:white;
+ outline:3px solid #a7f3d0;
+}
+.controls{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:25px;
+}
+.controls button{flex:1}
+.small{
+ font-size:12px;
+ color:#64748b;
+ line-height:1.7;
+}
+.score{
+ font-size:54px;
+ font-weight:bold;
+ color:#047857;
+ margin:15px;
+ text-align:center;
+}
+#result{text-align:center}
+.review-item{
+ border-bottom:1px solid #e2e8f0;
+ padding:15px 0;
+ text-align:left;
+ line-height:1.7;
+}
+.correct{color:#15803d;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+.badge{
+ display:inline-block;
+ padding:5px 9px;
+ background:#d1fae5;
+ color:#065f46;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+@media(max-width:650px){
+ .layout{grid-template-columns:1fr}
+ .question{font-size:17px}
+ .card{padding:16px}
+ header h1{font-size:19px}
 }
 @media(prefers-color-scheme:dark){
-body,.card,.opt,input{
-background:#fff!important;
-color:#111!important;
-}
-.opt.sel{
-background:#d1fae5!important;
-color:#065f46!important;
-}
+ body{background:#f0fdf4;color:#1e293b}
+ .card{background:white;color:#111}
+ input{background:white;color:#111}
 }
 </style>
 </head>
 
 <body>
 
-<div class="top">
-<b>CBT PAIBP KELAS 5</b>
-<span id="timer">60:00</span>
+<header>
+<h1>CBT PAIBP KELAS 5</h1>
+<p>PENDIDIKAN AGAMA ISLAM DAN BUDI PEKERTI</p>
+</header>
+
+<div class="container">
+
+<!-- HALAMAN AWAL -->
+
+<div class="card" id="start">
+<h2>Welcome to PAIBP Test!</h2>
+<p>Kerjakan soal dengan teliti dan jujur. Semangat belajar!</p>
+
+<label>Nama Siswa</label>
+<input type="text" id="studentName" placeholder="Tulis nama lengkap...">
+
+<br><br>
+
+<label>Kelas</label>
+<input type="text" id="studentClass" placeholder="Contoh: V-A">
+
+<br><br>
+
+<div class="small">
+<b>INFORMASI UJIAN</b><br>
+Mata Pelajaran: PAIBP<br>
+Kelas: 5 Primary<br>
+Pilihan Ganda: 30 soal<br>
+Isian: 8 soal<br>
+Total: 38 soal<br>
+Waktu: 60 menit
+</div>
+
+<br>
+<button class="primary" onclick="startTest()">START EXAM</button>
+</div>
+
+<!-- HALAMAN UJIAN -->
+
+<div id="exam" class="hidden">
+
+<div class="card">
+<div class="info">
+<span id="nameDisplay"></span>
+<span class="timer" id="timer">60:00</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="small" id="progressText">
+0 of 38 questions answered
+</div>
+</div>
+
+<div class="layout">
+
+<div class="card">
+
+<div class="question-title" id="section"></div>
+<div class="question-number" id="questionNumber"></div>
+<div class="question" id="questionText"></div>
+
+<div id="answers"></div>
+
+<div class="controls">
+<button class="secondary" id="prevBtn" onclick="move(-1)">← Previous</button>
+<button class="primary" id="nextBtn" onclick="move(1)">Next →</button>
+</div>
+
 </div>
 
 <div class="card">
-Nama:
-<input id="nama" placeholder="Tulis namamu...">
-Kelas:
-<input id="kelas" placeholder="Contoh: V-A">
+<b>QUESTION NAVIGATOR</b>
+<div class="nav-grid" id="navigator"></div>
+
+<hr>
+
+<div class="small">
+🟩 Answered<br>
+🟦 Current question<br>
+⬜ Not answered
 </div>
 
-<div class="card">
-<b>DAFTAR SOAL - 30 PILIHAN GANDA</b>
-<div class="grid" id="grid"></div>
-</div>
+<br>
 
-<div id="soalPG"></div>
-
-<div class="card">
-<b>BAGIAN B - ISIAN (8 SOAL)</b>
-</div>
-
-<div id="soalIsian"></div>
-
-<div class="card">
-<button id="btnKumpul" onclick="kumpul()">
-KUMPULKAN & LIHAT NILAI + PENJELASAN
+<button class="danger" style="width:100%"
+onclick="confirmSubmit()">
+SUBMIT TEST
 </button>
-<div id="hasil"></div>
-<div id="review"></div>
+</div>
+
+</div>
+</div>
+
+<!-- HALAMAN HASIL -->
+
+<div class="card hidden" id="result">
+<h2>EXAM COMPLETED!</h2>
+<p id="resultName"></p>
+<div class="score" id="score"></div>
+<h3 id="grade"></h3>
+<p id="summary"></p>
+
+<button class="primary" onclick="showReview()">
+VIEW ANSWERS & EXPLANATIONS
+</button>
+</div>
+
+<!-- HALAMAN PEMBAHASAN -->
+
+<div class="card hidden" id="review">
+<h2>ANSWER REVIEW</h2>
+<div id="reviewContent"></div>
+<button class="primary" onclick="window.print()">
+PRINT RESULT
+</button>
+</div>
+
 </div>
 
 <script>
+
+// ===================================
+// BANK SOAL PILIHAN GANDA
+// ===================================
 
 const pg=[
 
@@ -228,6 +396,10 @@ const pg=[
 
 ];
 
+// ===================================
+// BANK SOAL ISIAN
+// ===================================
+
 const isian=[
 
 {q:"Arti Asmaul Husna Al Mumit adalah...",a:["maha mematikan","mematikan"],ex:"Al Mumit = Maha Mematikan."},
@@ -248,171 +420,374 @@ const isian=[
 
 ];
 
-// MEMBUAT SOAL PILIHAN GANDA
+// ===================================
+// GABUNGKAN SOAL
+// ===================================
 
-let jawab=new Array(pg.length).fill(-1);
+const questions=[
+ ...pg.map((q,i)=>({...q,type:"pg",originalIndex:i})),
+ ...isian.map((q,i)=>({...q,type:"isian",originalIndex:i}))
+];
 
-let html="";
+let answers=Array(questions.length).fill("");
+let current=0;
+let time=3600;
+let timerInterval;
+let finished=false;
+let student="";
+let studentClass="";
 
-pg.forEach((s,i)=>{
-html+=`
-<div class="card" id="soal${i}">
-<b>Soal ${i+1}.</b> ${s.q}<br>
-${s.o.map((o,j)=>`
-<div class="opt" id="o${i}_${j}" onclick="pilih(${i},${j})">
-${"ABCD"[j]}. ${o}
-</div>
-`).join("")}
-</div>`;
-});
+// ===================================
+// MULAI UJIAN
+// ===================================
 
-document.getElementById("soalPG").innerHTML=html;
+function startTest(){
 
-// DAFTAR NOMOR SOAL
+ student=document.getElementById("studentName").value.trim();
+ studentClass=document.getElementById("studentClass").value.trim();
 
-let grid="";
+ if(!student){
+  alert("Silakan isi nama siswa terlebih dahulu!");
+  return;
+ }
 
-for(let i=0;i<pg.length;i++){
-grid+=`
-<div id="g${i}" onclick="document.getElementById('soal${i}').scrollIntoView({behavior:'smooth'})">
-${i+1}
-</div>`;
+ if(!studentClass){
+  alert("Silakan isi kelas terlebih dahulu!");
+  return;
+ }
+
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("exam").classList.remove("hidden");
+
+ document.getElementById("nameDisplay").textContent=
+ "Nama: "+student+" | Kelas: "+studentClass;
+
+ createNavigator();
+ renderQuestion();
+
+ timerInterval=setInterval(()=>{
+  if(finished)return;
+
+  time--;
+  updateTimer();
+
+  if(time<=0){
+   clearInterval(timerInterval);
+   submitTest();
+  }
+ },1000);
 }
 
-document.getElementById("grid").innerHTML=grid;
+// ===================================
+// TIMER
+// ===================================
 
-// MEMILIH JAWABAN
+function updateTimer(){
 
-function pilih(i,j){
-jawab[i]=j;
+ let m=Math.floor(time/60);
+ let s=time%60;
 
-for(let k=0;k<4;k++){
-document.getElementById(`o${i}_${k}`).classList.remove("sel");
+ document.getElementById("timer").textContent=
+ String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
+
+ if(time<=300){
+  document.getElementById("timer").style.color="#dc2626";
+ }
 }
 
-document.getElementById(`o${i}_${j}`).classList.add("sel");
-document.getElementById(`g${i}`).classList.add("done");
+// ===================================
+// NAVIGATOR
+// ===================================
+
+function createNavigator(){
+
+ let nav=document.getElementById("navigator");
+ nav.innerHTML="";
+
+ questions.forEach((q,i)=>{
+
+  let b=document.createElement("button");
+  b.textContent=i+1;
+
+  b.onclick=()=>{
+   current=i;
+   renderQuestion();
+  };
+
+  nav.appendChild(b);
+ });
 }
 
-// MEMBUAT SOAL ISIAN
+// ===================================
+// TAMPILKAN SOAL
+// ===================================
 
-let hIsian="";
+function renderQuestion(){
 
-isian.forEach((s,i)=>{
-hIsian+=`
-<div class="card">
-<b>Isian ${i+1}.</b> ${s.q}<br>
-<input id="isian${i}" placeholder="Tulis jawabanmu...">
-</div>`;
-});
+ let q=questions[current];
 
-document.getElementById("soalIsian").innerHTML=hIsian;
+ document.getElementById("section").textContent=
+ q.type==="pg"
+ ?"BAGIAN A – PILIHAN GANDA"
+ :"BAGIAN B – ISIAN";
 
-// TIMER 60 MENIT
+ document.getElementById("questionNumber").textContent=
+ "Question "+(current+1)+" of "+questions.length;
 
-let t=3600;
-let selesai=false;
+ document.getElementById("questionText").textContent=q.q;
 
-let interval=setInterval(()=>{
-if(selesai)return;
+ let area=document.getElementById("answers");
+ area.innerHTML="";
 
-t--;
+ if(q.type==="pg"){
 
-let m=Math.floor(t/60);
-let s=t%60;
+  q.o.forEach((opt,i)=>{
 
-document.getElementById("timer").innerText=
-`${m}:${s<10?"0"+s:s}`;
+   let label=document.createElement("label");
+   label.className="option";
 
-if(t<=0){
-clearInterval(interval);
-kumpul();
+   let radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="answer";
+   radio.value=i;
+   radio.checked=answers[current]===String(i);
+
+   radio.onchange=()=>{
+    answers[current]=String(i);
+    updateNavigator();
+   };
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(
+    String.fromCharCode(65+i)+". "+opt
+   ));
+
+   area.appendChild(label);
+  });
+
+ }else{
+
+  let input=document.createElement("input");
+  input.type="text";
+  input.className="answer-input";
+  input.placeholder="Tulis jawabanmu di sini...";
+  input.value=answers[current];
+
+  input.oninput=()=>{
+   answers[current]=input.value;
+   updateNavigator();
+  };
+
+  area.appendChild(input);
+ }
+
+ document.getElementById("prevBtn").disabled=current===0;
+
+ document.getElementById("nextBtn").textContent=
+ current===questions.length-1
+ ?"Finish →"
+ :"Next →";
+
+ updateNavigator();
 }
-},1000);
 
-// NORMALISASI JAWABAN
+// ===================================
+// PINDAH SOAL
+// ===================================
 
-function norm(s){
-return s.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim();
+function move(direction){
+
+ if(current===questions.length-1 && direction===1){
+  confirmSubmit();
+  return;
+ }
+
+ current+=direction;
+ renderQuestion();
 }
 
-// MENGUMPULKAN JAWABAN DAN MENGHITUNG NILAI
+// ===================================
+// STATUS SOAL
+// ===================================
 
-function kumpul(){
+function updateNavigator(){
 
-if(selesai)return;
+ let nav=document.getElementById("navigator").children;
+ let count=0;
 
-selesai=true;
-clearInterval(interval);
+ questions.forEach((q,i)=>{
 
-let benarPG=0;
-let benarIsian=0;
+  let answered=String(answers[i]).trim()!=="";
 
-let rev="<h3>PEMBAHASAN - PILIHAN GANDA</h3>";
+  nav[i].className="";
 
-pg.forEach((s,i)=>{
+  if(answered){
+   nav[i].classList.add("answered");
+   count++;
+  }
 
-let ok=jawab[i]===s.k;
+  if(i===current){
+   nav[i].classList.add("active");
+  }
+ });
 
-if(ok)benarPG++;
+ document.getElementById("progressText").textContent=
+ count+" of "+questions.length+" questions answered";
 
-let jwbKamu=jawab[i]===-1
-?"Tidak dijawab"
-:"ABCD"[jawab[i]]+". "+s.o[jawab[i]];
+ document.getElementById("progressBar").style.width=
+ (count/questions.length*100)+"%";
+}
 
-rev+=`
-<div class="review ${ok?"benar":"salah"}">
-<b>PG ${i+1} ${ok?"✅ BENAR":"❌ SALAH"}</b><br>
-${s.q}<br>
-Jawaban kamu: ${jwbKamu}<br>
-${ok?"":`Jawaban benar: ${"ABCD"[s.k]}. ${s.o[s.k]}`}<br>
-<i>Penjelasan: ${s.ex}</i>
-</div>`;
+// ===================================
+// SUBMIT
+// ===================================
 
-});
+function confirmSubmit(){
 
-rev+="<h3>PEMBAHASAN - ISIAN</h3>";
+ let unanswered=answers.filter(a=>
+ String(a).trim()===""
+ ).length;
 
-isian.forEach((s,i)=>{
+ let msg="Apakah kamu yakin ingin mengumpulkan ujian?";
 
-let val=norm(document.getElementById(`isian${i}`).value);
+ if(unanswered>0){
+  msg+="\nMasih ada "+unanswered+" soal yang belum dijawab.";
+ }
 
-let ok=s.a.some(a=>val.includes(norm(a)));
+ if(confirm(msg)){
+  submitTest();
+ }
+}
 
-if(ok)benarIsian++;
+// ===================================
+// CEK JAWABAN
+// ===================================
 
-rev+=`
-<div class="review ${ok?"benar":"salah"}">
-<b>Isian ${i+1} ${ok?"✅ BENAR":"❌ SALAH / CEK LAGI"}</b><br>
-${s.q}<br>
-Jawaban kamu: ${document.getElementById(`isian${i}`).value||"(kosong)"}<br>
-Jawaban benar: <b>${s.a[0]}</b><br>
-<i>Penjelasan: ${s.ex}</i>
-</div>`;
+function normalize(s){
 
-});
+ return String(s)
+ .toLowerCase()
+ .replace(/[^a-z0-9]/g,"")
+ .trim();
+}
 
-let total=benarPG+benarIsian;
-let nilai=Math.round(total/38*100);
+function checkAnswer(q,userAnswer){
 
-document.getElementById("hasil").innerHTML=`
-Halo ${document.getElementById("nama").value||"Siswa"}! 🎉<br>
-Pilihan Ganda Benar: ${benarPG}/30<br>
-Isian Benar: ${benarIsian}/8<br>
-Total: ${total}/38<br>
-Nilai: ${nilai}<br>
-<i>Kerjakan semua 38 soal dengan teliti. Semangat belajar!</i>
-`;
+ if(q.type==="pg"){
+  return userAnswer===String(q.k);
+ }
 
-document.getElementById("review").innerHTML=rev;
+ let value=normalize(userAnswer);
 
-document.getElementById("btnKumpul").disabled=true;
-document.getElementById("btnKumpul").innerText="UJIAN SELESAI";
+ return q.a.some(a=>normalize(a)===value);
+}
 
-window.scrollTo(0,document.body.scrollHeight);
+// ===================================
+// HITUNG NILAI
+// ===================================
 
+function submitTest(){
+
+ if(finished)return;
+
+ finished=true;
+ clearInterval(timerInterval);
+
+ let benarPG=0;
+ let benarIsian=0;
+
+ questions.forEach((q,i)=>{
+
+  if(checkAnswer(q,answers[i])){
+
+   if(q.type==="pg")benarPG++;
+   else benarIsian++;
+
+  }
+ });
+
+ let total=benarPG+benarIsian;
+ let score=Math.round(total/questions.length*100);
+
+ document.getElementById("exam").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ document.getElementById("resultName").textContent=
+ "Nama: "+student+" | Kelas: "+studentClass;
+
+ document.getElementById("score").textContent=score;
+
+ document.getElementById("grade").textContent=
+ score>=90?"Excellent! 🌟":
+ score>=80?"Very Good! 👏":
+ score>=70?"Good Job! 👍":
+ score>=60?"Keep Practising!":
+ "Keep Learning! 💪";
+
+ document.getElementById("summary").textContent=
+ "Pilihan Ganda: "+benarPG+"/30 | "+
+ "Isian: "+benarIsian+"/8 | "+
+ "Total Benar: "+total+"/38";
+
+ document.getElementById("btnKumpul").disabled=true;
+}
+
+// ===================================
+// PEMBAHASAN
+// ===================================
+
+function showReview(){
+
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("review").classList.remove("hidden");
+
+ let html="";
+
+ questions.forEach((q,i)=>{
+
+  let ok=checkAnswer(q,answers[i]);
+
+  let correctAnswer=q.type==="pg"
+   ?String.fromCharCode(65+q.k)+". "+q.o[q.k]
+   :q.a[0];
+
+  let userAnswer=answers[i];
+
+  if(q.type==="pg" && userAnswer!==""){
+   userAnswer=String.fromCharCode(65+Number(userAnswer))+
+   ". "+q.o[Number(userAnswer)];
+  }
+
+  if(userAnswer==="")userAnswer="Tidak dijawab";
+
+  html+=`
+  <div class="review-item">
+   <b>${i+1}. ${q.type==="pg"?"Pilihan Ganda":"Isian"}</b>
+   <br>${q.q}<br>
+
+   <span class="${ok?"correct":"wrong"}">
+   ${ok?"✓ BENAR":"✗ SALAH"}
+   </span>
+
+   <br>Jawaban kamu: ${userAnswer}
+
+   <br>Jawaban benar:
+   <b>${correctAnswer}</b>
+
+   <br><span class="small">
+   Pembahasan: ${q.ex}
+   </span>
+  </div>
+  `;
+ });
+
+ document.getElementById("reviewContent").innerHTML=html;
+
+ window.scrollTo(0,0);
 }
 
 </script>
+
 </body>
 </html>
